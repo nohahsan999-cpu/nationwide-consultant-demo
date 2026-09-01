@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nationwide Consultant — Accreditation & Compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2A3D;
+    --navy-2:#153B54;
+    --teal:#2E8C86;
+    --teal-dim:#E3F1EF;
+    --gold:#C9A227;
+    --gold-dim:#FBF3DC;
+    --bg:#F7F7F4;
+    --panel:#FFFFFF;
+    --border:#E4E3DC;
+    --text:#1E2A2F;
+    --text-muted:#5B6A6C;
+    --text-dim:#8B968F;
+    --danger:#B5453A;
+    --danger-dim:#F7E7E4;
+    --success:#3B7D52;
+    --success-dim:#E5F1E8;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Fraunces',serif;margin:0;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  ::selection{background:var(--gold);color:var(--navy);}
+
+  /* ===== shared top nav ===== */
+  .topnav{
+    position:sticky;top:0;z-index:80;background:rgba(247,247,244,.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  .topnav-inner{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .brand .seal{
+    width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%, #d8b642, var(--gold));
+    display:flex;align-items:center;justify-content:center;color:var(--navy);font-family:'Fraunces';font-weight:700;font-size:15px;
+    box-shadow:0 0 0 3px var(--gold-dim), 0 2px 8px rgba(201,162,39,.35);
+  }
+  .brand-txt h1{font-size:19px;color:var(--navy);letter-spacing:.01em;}
+  .brand-txt .sub{font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.14em;font-family:'IBM Plex Mono';margin-top:1px;}
+  .nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-links a{font-size:14px;color:var(--text-muted);text-decoration:none;font-weight:500;cursor:pointer;}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-actions{display:flex;align-items:center;gap:10px;}
+  .btn{
+    font-family:'Inter';font-weight:600;font-size:13.5px;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;transition:.15s;
+  }
+  .btn.gold{background:var(--gold);color:var(--navy);}
+  .btn.gold:hover{background:#dab438;}
+  .btn.outline{background:transparent;border:1.5px solid var(--navy);color:var(--navy);}
+  .btn.outline:hover{background:var(--navy);color:#fff;}
+  .btn.ghost{background:transparent;color:var(--text-muted);border:1px solid var(--border);}
+  .btn.ghost:hover{border-color:var(--teal);color:var(--teal);}
+  .btn.small{padding:7px 13px;font-size:12.5px;}
+
+  /* ===== view switching ===== */
+  .shell{display:none;}
+  .shell.active{display:block;}
+
+  /* ===== MARKETING SITE ===== */
+  .hero{
+    max-width:1180px;margin:0 auto;padding:90px 28px 70px;text-align:center;position:relative;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:640px;height:640px;
+    background:radial-gradient(circle, var(--teal-dim) 0%, transparent 68%);z-index:-1;
+  }
+  .hero .kicker{
+    display:inline-flex;align-items:center;gap:8px;background:var(--gold-dim);color:#8a6a12;padding:6px 14px;
+    border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:22px;
+    font-family:'IBM Plex Mono';
+  }
+  .hero h2{font-size:52px;line-height:1.12;color:var(--navy);font-weight:600;max-width:820px;margin:0 auto 20px;}
+  .hero h2 em{font-style:italic;color:var(--teal);}
+  .hero p.lead{font-size:18px;color:var(--text-muted);max-width:600px;margin:0 auto 34px;line-height:1.6;}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;}
+  .hero-ctas .btn{padding:14px 26px;font-size:14.5px;}
+
+  .stats-strip{
+    max-width:1180px;margin:10px auto 90px;padding:0 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .stat-seal{
+    background:var(--navy);border-radius:var(--radius);padding:34px 20px;text-align:center;position:relative;overflow:hidden;
+  }
+  .stat-seal::after{content:"";position:absolute;top:-30px;right:-30px;width:110px;height:110px;border-radius:50%;
+    background:radial-gradient(circle, rgba(201,162,39,.18), transparent 70%);}
+  .stat-seal .num{font-family:'Fraunces';font-size:44px;font-weight:600;color:var(--gold);}
+  .stat-seal .lbl{font-size:12.5px;color:#B9C6CC;text-transform:uppercase;letter-spacing:.08em;margin-top:6px;font-family:'IBM Plex Mono';}
+
+  .section{max-width:1180px;margin:0 auto;padding:70px 28px;}
+  .section.tinted{background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:none;}
+  .section.tinted .section-inner{max-width:1180px;margin:0 auto;padding:70px 28px;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 46px;}
+  .section-head .eyebrow{font-size:11.5px;color:var(--teal);text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-family:'IBM Plex Mono';margin-bottom:10px;}
+  .section-head h3{font-size:32px;color:var(--navy);font-weight:600;line-height:1.25;}
+  .section-head p{color:var(--text-muted);font-size:15.5px;margin-top:12px;line-height:1.6;}
+
+  .mission-block{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .mission-block .badge-ring{
+    width:220px;height:220px;border-radius:50%;margin:0 auto;border:2px dashed var(--gold);
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .mission-block .badge-ring .inner{
+    width:170px;height:170px;border-radius:50%;background:var(--navy);color:#fff;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:14px;
+  }
+  .mission-block .badge-ring .inner .pct{font-family:'Fraunces';font-size:34px;color:var(--gold);}
+  .mission-block .badge-ring .inner .capt{font-size:10.5px;color:#B9C6CC;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;font-family:'IBM Plex Mono';}
+  .mission-block h4{font-size:26px;color:var(--navy);margin-bottom:14px;font-weight:600;}
+  .mission-block p{color:var(--text-muted);font-size:15.5px;line-height:1.7;margin-bottom:12px;}
+
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .svc-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;
+    transition:.2s; position:relative;
+  }
+  .svc-card:hover{border-color:var(--teal);box-shadow:0 8px 24px rgba(15,42,61,.06);transform:translateY(-2px);}
+  .svc-card .ic{
+    width:46px;height:46px;border-radius:10px;background:var(--teal-dim);color:var(--teal);display:flex;align-items:center;
+    justify-content:center;font-size:20px;margin-bottom:16px;
+  }
+  .svc-card h5{font-size:17px;color:var(--navy);margin-bottom:8px;font-weight:600;}
+  .svc-card p{font-size:13.5px;color:var(--text-muted);line-height:1.6;margin-bottom:14px;}
+  .svc-card .tag{font-size:10.5px;color:var(--gold);font-family:'IBM Plex Mono';text-transform:uppercase;letter-spacing:.06em;}
+
+  .steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;}
+  .steps-row::before{content:"";position:absolute;top:26px;left:12%;right:12%;height:1px;background:var(--border);z-index:0;}
+  .step{text-align:center;position:relative;z-index:1;padding:0 16px;}
+  .step .stepnum{
+    width:52px;height:52px;border-radius:50%;background:var(--panel);border:2px solid var(--gold);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:'Fraunces';font-weight:600;font-size:20px;
+  }
+  .step h6{font-size:15.5px;color:var(--navy);margin-bottom:6px;font-weight:600;}
+  .step p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+
+  .cta-band{
+    background:linear-gradient(135deg,var(--navy),var(--navy-2));border-radius:20px;padding:56px 40px;text-align:center;
+    max-width:1180px;margin:0 auto 70px;
+  }
+  .cta-band h3{color:#fff;font-size:28px;font-weight:600;margin-bottom:10px;}
+  .cta-band p{color:#B9C6CC;font-size:14.5px;margin-bottom:26px;}
+
+  .footer{border-top:1px solid var(--border);padding:36px 28px;}
+  .footer-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  .footer-inner .fname{font-family:'Fraunces';color:var(--navy);font-size:15px;font-weight:600;}
+  .footer-inner .flinks{display:flex;gap:20px;font-size:12.5px;color:var(--text-dim);}
+
+  /* ===== MODAL: Book a Demo ===== */
+  .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,42,61,.55);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+  .modal-backdrop.active{display:flex;}
+  .modal{background:var(--panel);border-radius:16px;width:460px;max-width:92vw;padding:30px 30px 26px;max-height:88vh;overflow-y:auto;}
+  .modal h3{font-size:22px;color:var(--navy);margin-bottom:6px;}
+  .modal .sub{font-size:13px;color:var(--text-muted);margin-bottom:20px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;font-family:'IBM Plex Mono';}
+  .field input,.field select,.field textarea{
+    width:100%;background:#FBFBF9;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 12px;
+    font-size:14px;font-family:'Inter';resize:vertical;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+  .success-box{text-align:center;padding:20px 0 6px;}
+  .success-box .ic{font-size:40px;margin-bottom:12px;}
+  .success-box h4{font-size:19px;color:var(--navy);margin-bottom:8px;}
+  .success-box p{font-size:13.5px;color:var(--text-muted);line-height:1.6;}
+
+  /* ===== CLIENT PORTAL (matched to real product structure) ===== */
+  :root{
+    --pf-purple:#6B2FA0;
+    --pf-navytext:#1B2A6B;
+    --pf-blue:#2F8FE0;
+    --pf-blue-dim:#E8F2FC;
+    --pf-sidebar:#14171C;
+    --pf-sidebar-hover:#1E2229;
+    --pf-content:#F4F5F8;
+    --pf-purple-dim:#F1E8F8;
+    --pf-cal-block:#4B1E73;
+  }
+  #portal-shell{display:flex;min-height:calc(100vh - 70px);background:var(--pf-content);font-family:'Inter',sans-serif;}
+  .portal-logo-bar{display:none;}
+
+  .portal-side{
+    width:230px;flex-shrink:0;background:var(--pf-sidebar);padding:14px 0 14px;display:flex;flex-direction:column;gap:1px;
+    overflow-y:auto;
+  }
+  .portal-side .plabel{font-size:10px;color:#6B7480;letter-spacing:.12em;text-transform:uppercase;padding:16px 18px 6px;font-family:'IBM Plex Mono';}
+  .portal-side button{
+    text-align:left;background:transparent;border:none;color:#C7CCD3;padding:11px 18px;font-size:13.5px;
+    font-weight:500;cursor:pointer;display:flex;align-items:center;gap:11px;transition:.12s;width:100%;
+  }
+  .portal-side button .ic{width:16px;text-align:center;font-size:14px;opacity:.85;}
+  .portal-side button:hover{background:var(--pf-sidebar-hover);color:#fff;}
+  .portal-side button.active{background:var(--pf-purple);color:#fff;font-weight:600;}
+  .portal-side button.sub{padding-left:44px;font-size:13px;color:#9AA1AA;}
+  .portal-side button.sub.active{background:var(--pf-purple);color:#fff;}
+  .portal-side button.heading{font-weight:700;color:#E4E6EA;}
+  .portal-side .divider{border-top:1px solid #262A31;margin:10px 0;}
+
+  .portal-header{
+    background:#fff;border-bottom:1px solid #E4E3DC;padding:16px 30px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .portal-header .facility-name{font-family:'Fraunces';font-size:18px;color:var(--pf-navytext);font-weight:600;}
+  .portal-header .user-chip{display:flex;align-items:center;gap:10px;}
+  .portal-header .user-chip .av{width:34px;height:34px;border-radius:50%;background:var(--pf-purple-dim);color:var(--pf-purple);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;}
+  .portal-header .user-chip .txt{font-size:13.5px;color:var(--text-muted);}
+  .portal-header .user-chip .txt b{color:var(--text);}
+
+  .portal-main{flex:1;padding:26px 32px;overflow-x:auto;}
+  .ptab{display:none;}
+  .ptab.active{display:block;}
+  .ptab h3{font-family:'Fraunces';font-size:21px;color:var(--pf-navytext);margin-bottom:18px;}
+
+  .pf-panel{background:#fff;border:1px solid #E4E3DC;border-radius:10px;padding:20px 22px;}
+  .pf-welcome p{color:var(--text-muted);font-size:14px;}
+
+  /* Calendar */
+  .cal-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .cal-nav{display:flex;align-items:center;gap:10px;}
+  .cal-nav button{background:#F4F5F8;border:1px solid #E4E3DC;border-radius:6px;width:30px;height:30px;cursor:pointer;color:var(--text-muted);}
+  .cal-nav .today{width:auto;padding:0 12px;font-size:12px;color:var(--text-dim);}
+  .cal-title{font-family:'Fraunces';font-size:19px;color:var(--pf-navytext);letter-spacing:.02em;}
+  .cal-toggle{display:flex;background:#F4F5F8;border:1px solid #E4E3DC;border-radius:7px;overflow:hidden;}
+  .cal-toggle span{padding:7px 14px;font-size:12.5px;color:var(--text-muted);}
+  .cal-toggle span.active{background:var(--pf-sidebar);color:#fff;}
+  table.cal-grid{border-collapse:collapse;width:100%;table-layout:fixed;}
+  table.cal-grid th{background:#fff;color:var(--pf-blue);font-size:12px;font-weight:700;padding:8px 6px;border:1px solid #ECEBE4;text-align:left;}
+  table.cal-grid td{border:1px solid #ECEBE4;vertical-align:top;height:78px;padding:5px 6px;font-size:12px;color:var(--text-dim);background:#fff;}
+  table.cal-grid td.dim{color:#C9C8C0;}
+  table.cal-grid td.today-cell{background:#FBF8EC;}
+  .cal-event{background:var(--pf-cal-block);color:#fff;border-radius:3px;padding:2px 6px;font-size:11px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .cal-legend{display:inline-flex;align-items:center;margin-top:14px;border-radius:5px;overflow:hidden;font-size:11.5px;}
+  .cal-legend span{padding:6px 12px;}
+  .cal-legend .l1{background:var(--pf-blue);color:#fff;}
+  .cal-legend .l2{background:var(--pf-cal-block);color:#fff;}
+
+  /* Data tables (Forms/Policies) */
+  .table-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .table-toolbar .filters{display:flex;gap:10px;}
+  .tsel{background:#fff;border:1px solid #D9D8D0;border-radius:6px;padding:8px 12px;font-size:13px;color:var(--text);}
+  .tsearch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);}
+  .tsearch input{border:1px solid #D9D8D0;border-radius:6px;padding:7px 10px;font-size:13px;width:180px;}
+  .tshow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);}
+  .tshow input{width:52px;border:1px solid #D9D8D0;border-radius:6px;padding:6px 8px;font-size:13px;}
+  table.pf-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E4E3DC;border-radius:8px;overflow:hidden;}
+  table.pf-table thead th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--pf-navytext);padding:10px 14px;background:#FAFAF8;border-bottom:1px solid #E4E3DC;font-weight:700;}
+  table.pf-table tbody td{padding:11px 14px;border-bottom:1px solid #F0EFE9;font-size:13.5px;color:var(--text);}
+  table.pf-table tbody tr:last-child td{border-bottom:none;}
+  table.pf-table tbody tr:hover{background:#FAFAF8;}
+  .pf-action-btn{background:var(--pf-purple);color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;}
+  .pf-pdf-btn{background:#fff;color:var(--pf-blue);border:1.5px solid var(--pf-blue);border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;font-weight:600;}
+  .pf-pagination{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;}
+  .pf-pagination .pnum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);cursor:pointer;}
+  .pf-pagination .pnum.active{background:var(--pf-blue);color:#fff;}
+  .pf-pagination .parrow{color:var(--text-dim);padding:0 8px;}
+  .pf-count{font-size:12.5px;color:var(--text-dim);margin-top:10px;}
+
+  /* Tests linking */
+  .tests-box{background:#fff;border:1px solid #E4E3DC;border-radius:10px;padding:22px;}
+  .tests-box .glabel{font-size:13px;color:var(--pf-navytext);font-weight:700;margin-bottom:14px;}
+  .test-check{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13.5px;color:var(--text);}
+  .test-check input{width:16px;height:16px;}
+
+  /* Credentialing settings */
+  .settings-panel p{font-size:13.5px;color:var(--text-muted);line-height:1.6;margin-bottom:16px;}
+  .settings-panel label{display:block;font-size:12.5px;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;font-family:'IBM Plex Mono';}
+  .settings-panel select{width:100%;max-width:480px;border:1px solid #D9D8D0;border-radius:6px;padding:10px 12px;font-size:13.5px;color:var(--text-dim);}
+  .settings-save{display:flex;justify-content:flex-end;margin-top:18px;}
+  .btn.blue{background:var(--pf-blue);color:#fff;}
+  .btn.blue:hover{background:#2079c8;}
+
+  /* Empty state */
+  .empty-notice{background:var(--pf-blue-dim);border-left:4px solid var(--pf-blue);border-radius:6px;padding:16px 18px;color:var(--pf-blue);font-size:13.5px;}
+
+  /* Benchmarking */
+  table.pf-table .dual-btn{display:flex;gap:8px;}
+  .btn-internal{background:var(--pf-blue);color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;}
+  .btn-external{background:var(--pf-purple);color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;}
+
+  @media (max-width:900px){
+    .hero h2{font-size:34px;}
+    .stats-strip{grid-template-columns:1fr;}
+    .mission-block{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .steps-row{grid-template-columns:1fr;}
+    .steps-row::before{display:none;}
+    #portal-shell{flex-direction:column;}
+    .portal-side{width:100%;flex-direction:column;max-height:280px;}
+    .table-toolbar{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="topnav-inner">
+    <div class="brand" onclick="switchView('site')">
+      <div class="seal">NC</div>
+      <div class="brand-txt">
+        <h1>Nationwide Consultant</h1>
+        <div class="sub">Accreditation &amp; Compliance</div>
+      </div>
+    </div>
+    <div class="nav-links" id="site-nav-links">
+      <a onclick="scrollToSection('services')">Services</a>
+      <a onclick="scrollToSection('mission')">Our Approach</a>
+      <a onclick="scrollToSection('process')">Process</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn ghost small" onclick="switchView('portal')">Client Portal</button>
+      <button class="btn gold" onclick="openModal()">Book a Demo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MARKETING SITE ================= -->
+
+<div id="site-shell" class="shell active">
+
+  <section class="hero">
+    <div class="kicker">Office-Based Surgical Facilities</div>
+    <h2>Accreditation readiness, <em>built into</em> your daily operations.</h2>
+    <p class="lead">Nationwide Consultant pairs expert accreditation specialists with a digital compliance platform so your facility stays survey-ready every day of the year &mdash; not just the week before an inspection.</p>
+    <div class="hero-ctas">
+      <button class="btn gold" onclick="openModal()">Book a Demo</button>
+      <button class="btn outline" onclick="scrollToSection('services')">See Our Services</button>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat-seal"><div class="num" data-target="240">0</div><div class="lbl">Finished Projects</div></div>
+    <div class="stat-seal"><div class="num" data-target="180">0</div><div class="lbl">Satisfied Surgical Facilities</div></div>
+    <div class="stat-seal"><div class="num" data-target="1200">0</div><div class="lbl">Digital Forms &amp; Policies</div></div>
+  </div>
+
+  <section class="section" id="mission">
+    <div class="mission-block">
+      <div class="badge-ring">
+        <div class="inner">
+          <div class="pct">98%</div>
+          <div class="capt">Survey Pass Rate</div>
+        </div>
+      </div>
+      <div>
+        <h4>Our Mission</h4>
+        <p>We help office-based surgical facilities mitigate compliance risk and stay survey-ready year-round, so your team can focus on patient care instead of paperwork.</p>
+        <p>Our consultants integrate directly with your administrative staff, digitizing policies and documentation into a single, always-current system built around your facility's specific accreditation requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section tinted" id="services">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow">What We Do</div>
+        <h3>End-to-end accreditation support</h3>
+        <p>Purpose-built guidance for the standards that govern office-based surgery.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="ic">&#9878;</div>
+          <h5>Joint Commission</h5>
+          <p>Preparation and ongoing compliance support aligned to Joint Commission accreditation standards for office-based surgery.</p>
+          <div class="tag">Accreditation Body</div>
+        </div>
+        <div class="svc-card">
+          <div class="ic">&#127973;</div>
+          <h5>AAAASF</h5>
+          <p>Documentation, policy review, and mock-survey preparation for AAAASF-accredited surgical facilities.</p>
+          <div class="tag">Accreditation Body</div>
+        </div>
+        <div class="svc-card">
+          <div class="ic">&#128203;</div>
+          <h5>AAAHC</h5>
+          <p>Full-cycle support for AAAHC standards, from initial readiness assessment through survey day.</p>
+          <div class="tag">Accreditation Body</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="process">
+    <div class="section-head">
+      <div class="eyebrow">How It Works</div>
+      <h3>A clear path to survey-ready</h3>
+    </div>
+    <div class="steps-row">
+      <div class="step">
+        <div class="stepnum">1</div>
+        <h6>Assess</h6>
+        <p>We review your current documentation, policies, and workflows against your target accreditation standard.</p>
+      </div>
+      <div class="step">
+        <div class="stepnum">2</div>
+        <h6>Digitize &amp; Prepare</h6>
+        <p>Your forms and policies move into Nationwide Consultant's platform, with gaps flagged and a remediation plan built.</p>
+      </div>
+      <div class="step">
+        <div class="stepnum">3</div>
+        <h6>Stay Survey-Ready</h6>
+        <p>Ongoing monitoring keeps every document current, so your facility is ready for a survey on any given day.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h3>Ready to see it in action?</h3>
+    <p>Book a short demo and we'll walk through the platform with your team.</p>
+    <button class="btn gold" onclick="openModal()">Book a Demo</button>
+  </div>
+
+  <div class="footer">
+    <div class="footer-inner">
+      <div class="fname">Nationwide Consultant</div>
+      <div class="flinks">
+        <span>Services</span><span>Our Approach</span><span>Client Portal</span><span>Contact</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CLIENT PORTAL ================= -->
+<div id="portal-shell" class="shell">
+  <div class="portal-side">
+    <button data-ptab="__site" onclick="showToast('Change Site','This demo has one sample site loaded.')"><span class="ic">&#8646;</span> Change Site</button>
+    <button class="active" data-ptab="dash" onclick="switchPTab('dash','Dashboard')"><span class="ic">&#8962;</span> Dashboard</button>
+    <button data-ptab="calendar" onclick="switchPTab('calendar','Calendar')"><span class="ic">&#128197;</span> Calendar</button>
+    <button data-ptab="__logs" onclick="switchPTab('forms','Forms &amp; Checklists')"><span class="ic">&#128203;</span> Logs</button>
+    <button class="heading" data-ptab="forms" onclick="switchPTab('forms','Forms &amp; Checklists')"><span class="ic">&#128221;</span> Forms &amp; Checklists</button>
+    <button class="sub" onclick="switchPTab('forms','Forms &amp; Checklists')">All Forms</button>
+    <button class="sub" onclick="switchPTab('forms','Forms &amp; Checklists')">Logs</button>
+    <button class="sub" onclick="switchPTab('forms','Forms &amp; Checklists')">Quality Improvement</button>
+    <button class="sub" onclick="switchPTab('forms','Forms &amp; Checklists')">In-Service Forms &amp; Drills</button>
+    <button class="sub" onclick="switchPTab('forms','Forms &amp; Checklists')">Checklists</button>
+    <button data-ptab="policies" onclick="switchPTab('policies','Policies')"><span class="ic">&#128196;</span> Policies</button>
+    <button data-ptab="tests" onclick="switchPTab('tests','Take Tests')"><span class="ic">&#9989;</span> Take Tests</button>
+    <button data-ptab="__resource" onclick="showToast('Resource Center','Reference library \u2014 not built out in this demo.')"><span class="ic">&#128279;</span> Resource Center</button>
+    <button data-ptab="__training" onclick="showToast('Training Videos','Video library \u2014 not built out in this demo.')"><span class="ic">&#127909;</span> Training Videos</button>
+    <button data-ptab="credentialing" onclick="switchPTab('credentialing','Credentialing Staff')"><span class="ic">&#128100;</span> Credentialing Staff</button>
+    <button data-ptab="pending" onclick="switchPTab('pending','Pending My Review')"><span class="ic">&#128203;</span> Pending My Review</button>
+    <button data-ptab="__cart" onclick="showToast('Cart Systems','Ordering/checkout flow \u2014 not built out in this demo.')"><span class="ic">&#128722;</span> Cart Systems</button>
+    <button data-ptab="benchmarking" onclick="switchPTab('benchmarking','Benchmarking')"><span class="ic">&#128200;</span> Benchmarking</button>
+
+    <div class="divider"></div>
+    <div class="plabel">Site Settings</div>
+    <button class="heading" data-ptab="__manageforms" onclick="showToast('Manage Forms','Admin-only form builder \u2014 not built out in this demo.')"><span class="ic">&#128221;</span> Manage Forms</button>
+    <button class="heading" data-ptab="__policydb" onclick="showToast('Policy Database','Admin-only policy library \u2014 not built out in this demo.')"><span class="ic">&#128196;</span> Policy Database</button>
+    <button class="heading" data-ptab="tests-linking" onclick="switchPTab('tests-linking','Tests Linking')"><span class="ic">&#9989;</span> Tests</button>
+    <button class="sub active" data-ptab="tests-linking" onclick="switchPTab('tests-linking','Tests Linking')">Tests Linking</button>
+    <button class="sub" onclick="showToast('Tests','Full test library \u2014 not built out in this demo.')">Tests</button>
+
+    <div style="padding:14px 18px 6px;">
+      <button style="border:1px solid #2C2F36;border-radius:8px;color:#C7CCD3;width:100%;justify-content:center;" onclick="switchView('site')">&#8592; Back to Site</button>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;">
+    <div class="portal-header">
+      <div class="facility-name" id="portal-facility">Ridgeview Surgical Partners, PLLC (Denver) &middot; Site #4021</div>
+      <div class="user-chip">
+        <div class="av">MR</div>
+        <div class="txt">Hi, <b>Maria Reyes</b></div>
+      </div>
+    </div>
+
+    <div class="portal-main">
+
+      <!-- DASHBOARD -->
+      <div class="ptab active" id="ptab-dash">
+        <h3>Welcome</h3>
+        <div class="pf-panel pf-welcome"><p>Select an option from the sidebar.</p></div>
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="ptab" id="ptab-calendar">
+        <h3>Calendar</h3>
+        <div class="cal-toolbar">
+          <div class="cal-nav"><button>&#8249;</button><button class="today">Today</button><button>&#8250;</button></div>
+          <div class="cal-title">SEPTEMBER 2026</div>
+          <div class="cal-toggle"><span class="active">Month</span><span>Week</span></div>
+        </div>
+        <table class="cal-grid">
+          <thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="dim">30</td>
+              <td class="dim">31</td>
+              <td class="today-cell">1<div class="cal-event">Elena Marsh</div><div class="cal-event">Jordan Pike</div><div class="cal-event">Priya Nandakumar</div></td>
+              <td>2</td><td>3</td><td>4</td><td>5</td>
+            </tr>
+            <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+            <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+            <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+            <tr><td>27</td><td>28</td><td>29</td><td>30</td><td class="dim">1</td><td class="dim">2</td><td class="dim">3</td></tr>
+          </tbody>
+        </table>
+        <div class="cal-legend"><span class="l1">Legend:</span><span class="l2">Operation</span></div>
+      </div>
+
+      <!-- FORMS & CHECKLISTS (Linked Forms) -->
+      <div class="ptab" id="ptab-forms">
+        <h3>Linked Forms</h3>
+        <div class="table-toolbar">
+          <div class="filters">
+            <select class="tsel"><option>All Linked</option></select>
+            <select class="tsel"><option>All Schedules</option></select>
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;">
+            <div class="tshow">Show <input value="100"> entries</div>
+            <div class="tsearch">Search: <input placeholder=""></div>
+          </div>
+        </div>
+        <table class="pf-table">
+          <thead><tr><th>Form ID</th><th>Form Name</th><th>Description</th><th>Schedule</th><th>Last Filled</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>1032</td><td>01 OSHA &ndash; Introduction</td><td>Must be done annually.</td><td>Yearly</td><td class="mono">Feb 3, 2026</td><td><button class="pf-action-btn">&#8942; &#9662;</button></td></tr>
+            <tr><td>1034</td><td>02 OSHA &ndash; Exposure Control Plan</td><td>Must be done annually.</td><td>Yearly</td><td class="mono">Feb 3, 2026</td><td><button class="pf-action-btn">&#8942; &#9662;</button></td></tr>
+            <tr><td>1035</td><td>03 OSHA &ndash; Hazard Communication Plan</td><td>Must be done annually.</td><td>Yearly</td><td class="mono">Feb 3, 2026</td><td><button class="pf-action-btn">&#8942; &#9662;</button></td></tr>
+            <tr><td>1036</td><td>04 OSHA &ndash; Emergency Action &amp; Fire Prevention Plan</td><td>Must be done annually.</td><td>Yearly</td><td class="mono">Feb 3, 2026</td><td><button class="pf-action-btn">&#8942; &#9662;</button></td></tr>
+            <tr><td>10</td><td>AED Test Log (Weekly)</td><td>Must be checked at least weekly when the facility is open.</td><td>Weekly</td><td class="mono">Aug 26, 2026</td><td><button class="pf-action-btn">&#8942; &#9662;</button></td></tr>
+            <tr><td>37</td><td>Annual Log (Supplies and Equipment)</td><td>Must be done annually.</td><td>Yearly</td><td class="mono">Feb 3, 2026</td><td><button class="pf-action-btn">&#8942; &#9662;</button></td></tr>
+            <tr><td>21</td><td>Appropriateness of Care/Quality Outcomes Measurement</td><td>Must be filled out quarterly.</td><td>Quarterly</td><td class="mono">Jul 1, 2026</td><td><button class="pf-action-btn">&#8942; &#9662;</button></td></tr>
+          </tbody>
+        </table>
+        <div class="pf-count">Showing 1 to 7 of 84 entries</div>
+      </div>
+
+      <!-- POLICIES -->
+      <div class="ptab" id="ptab-policies">
+        <h3>Linked Site Policies</h3>
+        <div class="table-toolbar">
+          <div class="filters">
+            <select class="tsel"><option>All Categories</option></select>
+            <select class="tsel"><option>All Linked</option></select>
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;">
+            <div class="tshow">Show <input value="10"> entries</div>
+            <div class="tsearch">Search: <input placeholder=""></div>
+          </div>
+        </div>
+        <table class="pf-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Number</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>Attestation of Review and Revision of this Manual</td><td>1-0</td><td><button class="pf-pdf-btn">&#128462; PDF</button></td></tr>
+            <tr><td>3</td><td>Bylaws/Governing Body of Ownership &ndash; Medical Director, Anesthesia Director, Nurse Director, Quality Risk Manager</td><td>1-E-1, 1-E-2, 1-E-3</td><td><button class="pf-pdf-btn">&#128462; PDF</button></td></tr>
+            <tr><td>4</td><td>Patient's Bill of Rights</td><td>1-D-1</td><td><button class="pf-pdf-btn">&#128462; PDF</button></td></tr>
+            <tr><td>5</td><td>Management and Administration of Operation</td><td>1-E-2.3</td><td><button class="pf-pdf-btn">&#128462; PDF</button></td></tr>
+            <tr><td>6</td><td>General Information/Approved Procedures</td><td>1-B-1.3</td><td><button class="pf-pdf-btn">&#128462; PDF</button></td></tr>
+            <tr><td>8</td><td>Organizational Chart and Medical Staff Members</td><td>1-E-2.2</td><td><button class="pf-pdf-btn">&#128462; PDF</button></td></tr>
+            <tr><td>9</td><td>Admission, Transfer and Discharge</td><td>1-E-2.4</td><td><button class="pf-pdf-btn">&#128462; PDF</button></td></tr>
+          </tbody>
+        </table>
+        <div class="pf-pagination">
+          <span class="parrow">Previous</span>
+          <span class="pnum active">1</span><span class="pnum">2</span><span class="pnum">3</span><span class="pnum">4</span><span class="pnum">5</span>
+          <span class="parrow">&hellip;</span><span class="pnum">17</span>
+          <span class="parrow">Next</span>
+        </div>
+        <div class="pf-count">Showing 1 to 7 of 163 entries</div>
+      </div>
+
+      <!-- TAKE TESTS -->
+      <div class="ptab" id="ptab-tests">
+        <h3>Take Tests</h3>
+        <div class="tests-box">
+          <div class="glabel">Assigned Tests</div>
+          <table class="pf-table">
+            <thead><tr><th>Test</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>HIPAA Test for Healthcare Providers</td><td><span class="badge ok">Completed</span></td><td><button class="pf-action-btn">Review</button></td></tr>
+              <tr><td>OSHA Training Quizzes for Medical Offices</td><td><span class="badge warn">Not Started</span></td><td><button class="pf-action-btn">Start</button></td></tr>
+              <tr><td>OR Suite Cleaning Competency</td><td><span class="badge warn">Not Started</span></td><td><button class="pf-action-btn">Start</button></td></tr>
+              <tr><td>Clinical Staff Annual Competency</td><td><span class="badge ok">Completed</span></td><td><button class="pf-action-btn">Review</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TESTS LINKING (Site Settings) -->
+      <div class="ptab" id="ptab-tests-linking">
+        <h3>Link Tests to Site</h3>
+        <div class="tests-box">
+          <div class="glabel">Select Tests to Link</div>
+          <div style="font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;font-family:'IBM Plex Mono';">Global Tests</div>
+          <label class="test-check"><input type="checkbox"> Fire Extinguisher Training Quiz</label>
+          <label class="test-check"><input type="checkbox" checked> HIPAA Test for Healthcare Providers</label>
+          <label class="test-check"><input type="checkbox" checked> OSHA Training Quizzes for Medical Offices</label>
+          <label class="test-check"><input type="checkbox"> Quiz For Training to Reduce Occupational Exposure to Anesthetic Gases</label>
+          <label class="test-check"><input type="checkbox"> OR Suite Cleaning Competency</label>
+          <label class="test-check"><input type="checkbox" checked> Clinical Staff Annual Competency</label>
+          <div style="margin-top:16px;"><button class="btn blue" onclick="showToast('Links Saved','Test assignments updated for this site.')">Save Links</button></div>
+        </div>
+      </div>
+
+      <!-- CREDENTIALING STAFF -->
+      <div class="ptab" id="ptab-credentialing">
+        <h3>Credentialing Settings</h3>
+        <div class="pf-panel settings-panel">
+          <p>Choose the site-wide assigned reviewer for credentialing submissions. When configured, new form and file-upload submissions are sent to this person for electronic sign-off.</p>
+          <label>Assigned Reviewer</label>
+          <select><option>Select reviewer</option><option>Maria Reyes, Site Administrator</option><option>Dr. Alan Cho, Medical Director</option></select>
+          <div class="settings-save"><button class="btn blue" onclick="showToast('Settings Saved','Credentialing reviewer updated.')">Save Settings</button></div>
+        </div>
+      </div>
+
+      <!-- PENDING MY REVIEW -->
+      <div class="ptab" id="ptab-pending">
+        <h3>Pending My Review</h3>
+        <div class="empty-notice">You have no credentialing submissions awaiting your review.</div>
+      </div>
+
+      <!-- BENCHMARKING -->
+      <div class="ptab" id="ptab-benchmarking">
+        <h3>Benchmarking</h3>
+        <table class="pf-table">
+          <thead><tr><th>Form</th><th>Description</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Patient Satisfaction Survey</td><td>Must be given to patients for their feedback.</td><td><div class="dual-btn"><button class="btn-internal">&#128065; Internal</button><button class="btn-external">&#128065; External</button></div></td></tr>
+            <tr><td>Individual Hand Hygiene/Glove Use Observation Tool</td><td>Must be done monthly.</td><td><div class="dual-btn"><button class="btn-internal">&#128065; Internal</button><button class="btn-external">&#128065; External</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== Book a Demo Modal ===== -->
+
+<div class="modal-backdrop" id="demo-modal">
+  <div class="modal" id="modal-inner">
+    <h3>Book a Demo</h3>
+    <div class="sub">Tell us a bit about your facility and we'll be in touch to schedule a walkthrough.</div>
+    <div class="field"><label>Full Name</label><input id="m-name" placeholder="Jane Rivera"></div>
+    <div class="field"><label>Facility Name</label><input id="m-facility" placeholder="Riverbend Surgical Center"></div>
+    <div class="field"><label>Email</label><input id="m-email" placeholder="jane@facility.com"></div>
+    <div class="field"><label>Accreditation Body</label>
+      <select id="m-accred">
+        <option>Joint Commission</option>
+        <option>AAAASF</option>
+        <option>AAAHC</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div class="field"><label>Notes (optional)</label><textarea id="m-notes" rows="3" placeholder="Anything we should know before the call?"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn gold" onclick="submitDemo()">Request Demo</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap" style="position:fixed;top:78px;right:22px;z-index:300;display:flex;flex-direction:column;gap:10px;"></div>
+
+<script>
+function switchView(v){
+  document.getElementById('site-shell').classList.toggle('active', v==='site');
+  document.getElementById('portal-shell').classList.toggle('active', v==='portal');
+  window.scrollTo(0,0);
+}
+function scrollToSection(id){
+  switchView('site');
+  setTimeout(()=>{ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }, 30);
+}
+function switchPTab(t, label){
+  document.querySelectorAll('.portal-side button[data-ptab]').forEach(b=>b.classList.toggle('active', b.dataset.ptab===t));
+  document.querySelectorAll('.ptab').forEach(p=>p.classList.remove('active'));
+  const target = document.getElementById('ptab-'+t);
+  if(target) target.classList.add('active');
+}
+
+/* animated stat counters */
+function animateCounters(){
+  document.querySelectorAll('.num[data-target]').forEach(el=>{
+    let target = parseInt(el.dataset.target);
+    let dur = 1400, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      let p = Math.min((ts-start)/dur, 1);
+      let eased = 1 - Math.pow(1-p, 3);
+      el.textContent = Math.round(eased * target).toLocaleString();
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+let countersFired = false;
+const statsObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && !countersFired){ countersFired = true; animateCounters(); }
+  });
+}, {threshold:.4});
+document.addEventListener('DOMContentLoaded', ()=>{
+  let strip = document.querySelector('.stats-strip');
+  if(strip) statsObserver.observe(strip);
+});
+
+/* modal */
+function openModal(){ document.getElementById('demo-modal').classList.add('active'); }
+function closeModal(){
+  document.getElementById('demo-modal').classList.remove('active');
+  document.getElementById('modal-inner').innerHTML = `
+    <h3>Book a Demo</h3>
+    <div class="sub">Tell us a bit about your facility and we'll be in touch to schedule a walkthrough.</div>
+    <div class="field"><label>Full Name</label><input id="m-name" placeholder="Jane Rivera"></div>
+    <div class="field"><label>Facility Name</label><input id="m-facility" placeholder="Riverbend Surgical Center"></div>
+    <div class="field"><label>Email</label><input id="m-email" placeholder="jane@facility.com"></div>
+    <div class="field"><label>Accreditation Body</label>
+      <select id="m-accred">
+        <option>Joint Commission</option>
+        <option>AAAASF</option>
+        <option>AAAHC</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div class="field"><label>Notes (optional)</label><textarea id="m-notes" rows="3" placeholder="Anything we should know before the call?"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn gold" onclick="submitDemo()">Request Demo</button>
+    </div>`;
+}
+function submitDemo(){
+  let name = document.getElementById('m-name').value.trim();
+  if(!name){ alert('Please enter your name.'); return; }
+  document.getElementById('modal-inner').innerHTML = `
+    <div class="success-box">
+      <div class="ic">&#9989;</div>
+      <h4>Request received</h4>
+      <p>Thanks, ${name.split(' ')[0]} &mdash; this is a demo build, so nothing was actually sent yet. In production this would email your team and the Nationwide Consultant team member on call.</p>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="btn gold" onclick="closeModal()">Close</button>
+      </div>
+    </div>`;
+}
+
+function showToast(title, body){
+  let wrap = document.getElementById('toast-wrap');
+  let el = document.createElement('div');
+  el.style.cssText = "background:#fff;border:1px solid #E4E3DC;border-left:4px solid #2E8C86;padding:13px 16px;border-radius:8px;width:300px;box-shadow:0 10px 30px rgba(0,0,0,.15);";
+  el.innerHTML = `<div style="font-size:13px;font-weight:700;color:#0F2A3D;">${title}</div><div style="font-size:12px;color:#5B6A6C;margin-top:4px;">${body}</div>`;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='.3s'; setTimeout(()=>el.remove(),300); }, 3500);
+}
+</script>
+</body>
+</html>
